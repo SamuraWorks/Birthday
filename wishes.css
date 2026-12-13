@@ -1,0 +1,244 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fff7f1;
+  --ink: #412e2b;
+  --berry: #a84756;
+  --blush: #f0d9da;
+  --white: #fff;
+  font-family: 'Signika', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Signika', sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--berry);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 4px;
+}
+
+.wishes-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 32px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--berry);
+  border-radius: 999px;
+  background: var(--berry);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.topbar-note {
+  color: var(--berry);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wishes-hero {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 64px 32px 88px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--berry);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wishes-hero h1 {
+  margin: 0;
+  color: var(--berry);
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.recipient-name {
+  margin: 18px 0 36px;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 600;
+}
+
+.wishes-letter {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 28px clamp(20px, 5vw, 48px);
+  border-top: 1px solid var(--blush);
+  border-bottom: 1px solid var(--blush);
+  font-size: clamp(17px, 2vw, 20px);
+  text-align: left;
+}
+
+.wishes-letter p {
+  margin: 0 0 18px;
+}
+
+.wishes-letter p:last-child {
+  margin-bottom: 0;
+}
+
+.wishes-letter .letter-signoff {
+  color: var(--berry);
+  font-weight: 700;
+}
+
+.letter-signature {
+  font-weight: 600;
+}
+
+.family-section {
+  padding: 72px 32px 88px;
+  background: var(--blush);
+}
+
+.section-heading {
+  max-width: 720px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.section-heading h2,
+.closing-note h2 {
+  margin: 0 0 12px;
+  color: var(--berry);
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.section-heading > p:last-child {
+  margin: 0;
+  font-size: 18px;
+}
+
+.family-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.family-photo {
+  min-width: 0;
+  margin: 0;
+}
+
+.photo-space {
+  display: grid;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  border: 2px dashed var(--berry);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--berry);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.family-photo figcaption {
+  padding-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.closing-note {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 88px 32px;
+  text-align: center;
+}
+
+.closing-note h2 {
+  margin-bottom: 28px;
+}
+
+.closing-link {
+  margin: 0 auto;
+}
+
+.wishes-footer {
+  padding: 24px;
+  color: var(--berry);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .wishes-topbar {
+    padding: 18px 20px;
+  }
+
+  .topbar-note {
+    max-width: 110px;
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .wishes-hero {
+    padding: 52px 22px 64px;
+  }
+
+  .family-section {
+    padding: 56px 20px 64px;
+  }
+
+  .family-gallery {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 460px;
+  }
+
+  .photo-space {
+    aspect-ratio: 4 / 3;
+  }
+
+  .closing-note {
+    padding: 64px 22px;
+  }
+}
