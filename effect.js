@@ -169,29 +169,21 @@ $('document').ready(function(){
 		$('.cake').fadeOut('fast').promise().done(function(){
 			$('.message').fadeIn('slow');
 		});
-		
-		var i;
 
-		function msgLoop (i) {
-			$("p:nth-child("+i+")").fadeOut('slow').delay(800).promise().done(function(){
-			i=i+1;
-			$("p:nth-child("+i+")").fadeIn('slow').delay(1000);
-			if(i==50){
-				$("p:nth-child(49)").fadeOut('slow').promise().done(function () {
-					$('.cake').fadeIn('fast');
-				});
-				
+		var messages = $('.message p');
+		var messageIndex = 0;
+
+		function showNextMessage() {
+			if (messageIndex >= messages.length) {
+				$('.cake').fadeIn('fast');
+				$('#wishes_link').fadeIn('slow');
+				return;
 			}
-			else{
-				msgLoop(i);
-			}			
 
-		});
-			// body...
+			$(messages[messageIndex++]).fadeIn('slow').delay(1000).promise().done(showNextMessage);
 		}
-		
-		msgLoop(0);
-		
+
+		showNextMessage();
 	});
 });
 
